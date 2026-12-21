@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Devesh Shukla portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for an AI and software engineer, styled like a dark terminal workstation. It opens with a code-window introduction and a profile scan card with a photo, then shows skills as a build pipeline and projects as numbered case files with problem, build and impact, filterable by type. Includes experience timeline, education, certifications and contact links, plus a Ctrl+K command palette.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#060b14;--s1:#0a1320;--s2:#0f1b2c;--line:#1a2940;--ink:#e8eef6;--mute:#93a4ba;--dim:#5f7189;--acc:#38bdf8;--acc2:#7dd3fc;--lime:#a3e635;--amber:#fbbf24;
+--h:'Space Grotesk',system-ui,sans-serif;--m:'JetBrains Mono',ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--h);overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+background:radial-gradient(60% 40% at 70% 0%,rgba(56,189,248,.13),transparent 70%),radial-gradient(40% 30% at 0% 60%,rgba(163,230,53,.05),transparent 70%),
+linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px) 0 0/56px 56px}
+a{color:inherit}
+h1,h2,h3{margin:0;line-height:1.06;letter-spacing:-.02em;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(64px,9vw,120px)}
+.mono{font-family:var(--m)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:rgba(6,11,20,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;gap:18px;height:64px}
+.logo{font:600 17px var(--m);text-decoration:none;white-space:nowrap}
+.logo span{color:var(--acc)}
+nav{display:flex;gap:2px;margin-left:auto}
+nav a{color:var(--mute);text-decoration:none;font-size:15px;padding:9px 11px;border-radius:8px;position:relative}
+nav a:hover,nav a.on{color:var(--ink)}
+nav a.on::after{content:"";position:absolute;left:11px;right:11px;bottom:3px;height:2px;background:var(--acc);border-radius:2px}
+.soc{display:flex;gap:4px}
+.soc a{display:grid;place-items:center;width:40px;height:40px;border-radius:9px;color:var(--mute)}
+.soc a:hover{color:var(--ink);background:var(--s1)}
+.k{min-height:38px;padding:0 10px;border-radius:9px;border:1px solid var(--line);background:var(--s1);color:var(--mute);font:13px var(--m);cursor:pointer}
+.k:hover{color:var(--ink);border-color:var(--acc)}
+@media(max-width:900px){nav{display:none}.soc{margin-left:auto}}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center;padding-block:clamp(40px,6vw,84px)}
+.chip{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--m);color:var(--acc2);border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.08);padding:7px 12px;border-radius:8px}
+.term{margin-top:20px;border:1px solid var(--line);background:rgba(10,19,32,.85);border-radius:16px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);font:13px var(--m);color:var(--dim)}
+.bar i{width:11px;height:11px;border-radius:50%;background:#f87171}.bar i+i{background:#fbbf24}.bar i+i+i{background:#4ade80}
+.bar span{margin-left:auto}
+.tb{padding:clamp(20px,3vw,32px)}
+.cmd{font:500 15px var(--m);color:var(--lime)}
+.cmd b{color:var(--mute);font-weight:400}
+.cmd .typed{color:var(--ink);display:inline-block;overflow:hidden;white-space:nowrap;vertical-align:bottom;width:6ch;animation:type 1s steps(6) .3s both}
+.cmd .cur{display:inline-block;width:9px;height:18px;background:var(--acc);vertical-align:-3px;margin-left:3px;animation:blink 1s step-end infinite}
+@keyframes type{from{width:0}}@keyframes blink{50%{opacity:0}}
+.hero h1{font-size:clamp(38px,5.4vw,66px);margin:16px 0 18px}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.lead{color:var(--mute);font-size:17px;max-width:62ch}
+.pills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:24px}
+.pills div{display:flex;align-items:center;gap:10px;border:1px solid var(--line);background:var(--s2);border-radius:10px;padding:11px 13px;font:500 14px var(--m);color:var(--ink)}
+.pills svg{flex:none}
+@media(max-width:560px){.pills{grid-template-columns:minmax(0,1fr)}}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:10px;font:600 15px var(--h);text-decoration:none;border:1px solid var(--line);background:var(--s1);color:var(--ink);cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.btn:hover{transform:translateY(-1px);border-color:var(--acc)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#03121c}
+.btn.pri:hover{background:var(--acc2)}
+
+/* profile scan */
+.scan{border:1px solid var(--line);background:var(--s1);border-radius:16px;padding:14px;position:relative}
+.scan .hd{display:flex;justify-content:space-between;font:500 13px var(--m);color:var(--dim);padding:2px 4px 12px}
+.scan .hd b{color:var(--lime);font-weight:500;display:flex;align-items:center;gap:7px}
+.scan .hd b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(163,230,53,.18)}
+.ph{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:1/1.08;border:1px solid var(--line);background:#11161d}
+.ph img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block;filter:contrast(1.04) saturate(.95)}
+.ph::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,11,20,0) 55%,rgba(6,11,20,.92)),linear-gradient(120deg,rgba(56,189,248,.18),transparent 45%);pointer-events:none}
+.ph::after{content:"";position:absolute;left:0;right:0;height:22%;z-index:2;background:linear-gradient(180deg,transparent,rgba(56,189,248,.22),transparent);border-bottom:1px solid rgba(125,211,252,.6);animation:sweep 4.5s ease-in-out infinite;pointer-events:none}
+@keyframes sweep{0%{top:-22%}60%,100%{top:100%}}
+.ph .crn{position:absolute;inset:10px;z-index:2;pointer-events:none;
+background:linear-gradient(var(--acc),var(--acc)) 0 0/18px 2px,linear-gradient(var(--acc),var(--acc)) 0 0/2px 18px,linear-gradient(var(--acc),var(--acc)) 100% 0/18px 2px,linear-gradient(var(--acc),var(--acc)) 100% 0/2px 18px,
+linear-gradient(var(--acc),var(--acc)) 0 100%/18px 2px,linear-gradient(var(--acc),var(--acc)) 0 100%/2px 18px,linear-gradient(var(--acc),var(--acc)) 100% 100%/18px 2px,linear-gradient(var(--acc),var(--acc)) 100% 100%/2px 18px;background-repeat:no-repeat}
+.ph .id{position:absolute;left:18px;right:18px;bottom:16px;z-index:3}
+.ph .id b{display:block;font:600 16px var(--m)}
+.ph .id span{font:13px var(--m);color:var(--acc2)}
+.ph .tagm{position:absolute;top:18px;right:18px;z-index:3;font:500 12px var(--m);color:#03121c;background:var(--acc);padding:4px 8px;border-radius:6px}
+.read{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.read div{border:1px solid var(--line);background:var(--s2);border-radius:10px;padding:10px 12px}
+.read small{display:block;font:12.5px var(--m);color:var(--dim)}
+.read span{font:500 14px var(--h)}
+@media(max-width:920px){.hero{grid-template-columns:minmax(0,1fr)}.scan{max-width:460px;width:100%;margin-inline:auto}}
+
+/* section head */
+.sh{text-align:center;margin-bottom:clamp(32px,5vw,56px)}
+.sh h2{font-size:clamp(34px,4.6vw,52px)}
+.sh h2 span{color:var(--acc);font-family:var(--m);font-weight:500;margin-right:.25em}
+.sh p{color:var(--mute);font-size:17px;margin:14px auto 0;max-width:60ch}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.about .txt p{font-size:clamp(17px,1.6vw,20px);color:var(--ink);line-height:1.65}
+.about .txt p+p{color:var(--mute);font-size:17px;margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.stats div{border:1px solid var(--line);background:var(--s1);border-radius:14px;padding:20px}
+.stats b{display:block;font:700 clamp(28px,3vw,38px)/1.05 var(--h);color:var(--acc)}
+.stats span{color:var(--mute);font-size:15px}
+.princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;margin-top:clamp(32px,4vw,48px);background:var(--s1);overflow:hidden}
+.princ div{padding:24px;text-align:center}
+.princ div+div{border-left:1px solid var(--line)}
+.princ h3{font-size:19px;margin:12px 0 8px}
+.princ p{color:var(--mute);font-size:15px}
+.princ svg{margin:0 auto;display:block}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}.princ{grid-template-columns:minmax(0,1fr)}.princ div+div{border-left:0;border-top:1px solid var(--line)}}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border:1px solid var(--line);border-radius:16px;background:var(--s1);overflow:hidden}
+.stage{padding:22px 18px;position:relative}
+.stage+.stage{border-left:1px solid var(--line)}
+.stage .n{display:flex;align-items:center;gap:10px;font:500 13px var(--m);color:var(--dim);margin-bottom:12px}
+.stage .n i{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:rgba(56,189,248,.12);color:var(--acc);font-style:normal;font-weight:600}
+.stage h3{font-size:20px;margin-bottom:6px}
+.stage p{color:var(--mute);font-size:14.5px;margin-bottom:14px;line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font:13px/1 var(--m);color:var(--ink);background:var(--s2);border:1px solid var(--line);padding:7px 9px;border-radius:6px;white-space:nowrap}
+.flow{height:3px;background:linear-gradient(90deg,var(--acc),var(--lime));opacity:.8}
+@media(max-width:1060px){.pipe{grid-template-columns:repeat(2,minmax(0,1fr))}.stage+.stage{border-left:0}.stage{border-top:1px solid var(--line)}.stage:nth-child(-n+2){border-top:0}.stage:nth-child(even){border-left:1px solid var(--line)}}
+@media(max-width:560px){.pipe{grid-template-columns:minmax(0,1fr)}.stage:nth-child(even){border-left:0}.stage:nth-child(2){border-top:1px solid var(--line)}}
+.range{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:20px;align-items:center;margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:22px 24px;background:linear-gradient(100deg,rgba(163,230,53,.06),transparent 50%),var(--s1)}
+.range small{font:500 13px var(--m);color:var(--lime)}
+.range h3{font-size:21px;margin-top:6px}
+.range p{color:var(--mute)}
+@media(max-width:760px){.range{grid-template-columns:minmax(0,1fr)}}
+
+/* cases */
+.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:-16px 0 32px}
+.filters button{min-height:42px;padding:0 16px;border-radius:9px;border:1px solid var(--line);background:var(--s1);color:var(--mute);font:500 14px var(--h);cursor:pointer}
+.filters button:hover{color:var(--ink);border-color:var(--acc)}
+.filters button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#03121c}
+.cases{display:grid;gap:18px}
+.case{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);border:1px solid var(--line);border-radius:18px;background:var(--s1);overflow:hidden;transition:border-color .25s}
+.case:hover{border-color:rgba(56,189,248,.5)}
+.case[hidden]{display:none}
+.case .vis{position:relative;background:#0a1422;border-right:1px solid var(--line);display:flex;align-items:center;padding:52px 18px 18px}
+.case .vis svg{display:block;width:100%;height:auto;border-radius:10px}
+.case .vis .no{position:absolute;top:16px;left:16px;font:500 13px var(--m);color:var(--acc2);border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.08);padding:5px 10px;border-radius:7px}
+.case .body{padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:16px}
+.case .top{display:flex;justify-content:space-between;gap:12px;align-items:start}
+.case .cat{font:500 13px var(--m);color:var(--acc)}
+.case h3{font-size:clamp(22px,2.4vw,28px);margin-top:6px}
+.case .gh{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border-radius:9px;background:var(--ink);color:#03121c;font:600 14px var(--h);text-decoration:none}
+.case .gh:hover{background:var(--acc2)}
+.pba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.pba div{padding:14px 16px;background:var(--s2)}
+.pba div+div{border-left:1px solid var(--line)}
+.pba small{display:block;font:500 12.5px var(--m);color:var(--dim);margin-bottom:6px}
+.pba p{font-size:15px;color:var(--mute);line-height:1.5}
+.pba .imp{background:linear-gradient(180deg,rgba(56,189,248,.12),rgba(56,189,248,.04));box-shadow:inset 3px 0 0 var(--acc)}
+.pba .imp small{color:var(--acc2)}
+.pba .imp p{color:var(--ink)}
+.case .sum{color:var(--mute)}
+.case details summary{cursor:pointer;font:500 14px var(--m);color:var(--acc2);min-height:32px;display:flex;align-items:center}
+.case details ul{margin:6px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.case details li{margin:4px 0}
+@media(max-width:900px){.case{grid-template-columns:minmax(0,1fr)}.case .vis{border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:600px){.pba{grid-template-columns:minmax(0,1fr)}.pba div+div{border-left:0;border-top:1px solid var(--line)}}
+.case.mini{grid-template-columns:minmax(0,1fr)}
+
+/* log */
+.log{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.tl{border:1px solid var(--line);border-radius:18px;background:var(--s1);padding:clamp(20px,3vw,30px)}
+.tl ol{list-style:none;margin:0;padding:0;position:relative}
+.tl ol::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--acc),var(--line))}
+.tl ol>li{position:relative;padding:0 0 24px 34px}
+.tl ol>li:last-child{padding-bottom:0}
+.tl ol>li::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--acc)}
+.tl ol>li.now::before{background:var(--lime);border-color:var(--lime);box-shadow:0 0 0 5px rgba(163,230,53,.15)}
+.tl time{font:500 13px var(--m);color:var(--acc2)}
+.tl h3{font-size:19px;margin:4px 0 4px}
+.tl p{color:var(--mute);font-size:15px}
+.tl ul{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:15px}
+.tl ul b{color:var(--ink)}
+.side{display:grid;gap:18px;align-content:start}
+.edu,.cert{border:1px solid var(--line);border-radius:18px;background:var(--s1);padding:22px}
+.edu h3,.cert h3{font-size:18px;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.edu div+div{border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+.edu b{font-size:17px;display:block}
+.edu span{color:var(--mute);font-size:15px;display:block}
+.edu small{font:13px var(--m);color:var(--acc2)}
+.edu em{font-style:normal;font:600 13px var(--m);color:var(--lime);margin-left:8px}
+.cert ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.cert li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;color:var(--mute);font-size:15px}
+.cert li b{color:var(--ink);display:block}
+@media(max-width:880px){.log{grid-template-columns:minmax(0,1fr)}}
+
+/* contact */
+.contact{text-align:center}
+.contact .sh{margin-bottom:28px}
+.cl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:920px;margin:0 auto}
+.cl a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:22px 16px;border:1px solid var(--line);border-radius:14px;background:var(--s1);text-decoration:none;transition:border-color .2s}
+.cl a:hover{border-color:var(--acc)}
+.cl b{font-size:17px}
+.cl small{font:13px var(--m);color:var(--mute);overflow-wrap:anywhere}
+.copy{margin-top:18px}
+@media(max-width:700px){.cl{grid-template-columns:minmax(0,1fr)}}
+footer{border-top:1px solid var(--line);color:var(--dim);font:13px var(--m)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;padding-block:26px}
+
+/* palette */
+#pal{position:fixed;inset:0;z-index:60;background:rgba(2,6,12,.65);backdrop-filter:blur(4px);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
+#pal.on{display:flex}
+#pal .box{width:min(560px,100%);background:var(--s1);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+#cmdq{width:100%;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:16px var(--m);padding:18px 20px;outline:0}
+#cmdl{list-style:none;margin:0;padding:8px;max-height:50vh;overflow:auto}
+#cmdl li{display:flex;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:9px;cursor:pointer;color:var(--mute)}
+#cmdl li small{font:13px var(--m);color:var(--dim)}
+#cmdl li.sel{background:var(--s2);color:var(--ink)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ph::after,.cmd .cur{animation:none}.cmd .typed{animation:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#home">devesh<span>@</span>lab<span>:~</span></a>
+    <nav id="nav">
+      <a href="#home" class="on">Home</a><a href="#about">About</a><a href="#pipeline">Skills</a><a href="#cases">Projects</a><a href="#log">Experience</a><a href="#contact">Contact</a>
+    </nav>
+    <div class="soc">
+      <a href="https://github.com/Deveshshukla36" target="_blank" rel="noopener" aria-label="GitHub"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.8 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+      <a href="https://www.linkedin.com/in/deveshshukla36" target="_blank" rel="noopener" aria-label="LinkedIn"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8 19H5V9.5h3zM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.8v1.3a3.1 3.1 0 0 1 2.8-1.5c3 0 3.6 2 3.6 4.6z"/></svg></a>
+    </div>
+    <button class="k" id="kbtn" type="button" aria-label="Open command palette">Ctrl K</button>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero" id="home">
+    <div>
+      <span class="chip"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 4 4 4-4 4M9 12h4"/></svg>Devesh's AI engineering lab</span>
+      <div class="term">
+        <div class="bar"><i></i><i></i><i></i><span>identity.session</span></div>
+        <div class="tb">
+          <div class="cmd">devesh@lab<b>:~$</b> <span class="typed">whoami</span><span class="cur"></span></div>
+          <h1>Devesh Shukla builds AI that works on the <em>factory floor</em>.</h1>
+          <p class="lead">M.Tech Computer Science (AI) student at IIIT Naya Raipur and intern at Janyu Tech. I build AI applications in Python: computer vision that guides robots, multi-agent systems, fine-tuned transformers, and the APIs and dashboards around them.</p>
+          <div class="pills">
+            <div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#38bdf8" stroke-width="1.6"><rect x="3" y="3" width="10" height="10" rx="2"/><path d="M6 1v2M10 1v2M6 13v2M10 13v2M1 6h2M1 10h2M13 6h2M13 10h2"/></svg>AI systems</div>
+            <div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a3e635" stroke-width="1.6"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z"/><circle cx="8" cy="8" r="2"/></svg>Industrial vision</div>
+            <div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#f472b6" stroke-width="1.6"><path d="M8 15s5-4.5 5-8.5a5 5 0 0 0-10 0C3 10.5 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>Mumbai, India</div>
+          </div>
+        </div>
+      </div>
+      <div class="cta">
+        <a class="btn pri" href="#cases">Open case files <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+        <a class="btn" href="#contact">Hiring? Let's talk</a>
+      </div>
+    </div>
+
+    <aside class="scan" aria-label="Profile card">
+      <div class="hd"><span>profile.scan</span><b>online</b></div>
+      <div class="ph">
+        <img src="photo.jpg" alt="Portrait of Devesh Shukla" width="720" height="720">
+        <span class="crn"></span>
+        <span class="tagm">identity verified</span>
+        <div class="id"><b>Devesh Shukla</b><span>AI/ML &amp; software engineer</span></div>
+      </div>
+      <div class="read">
+        <div><small>focus</small><span>AI agents &amp; vision</span></div>
+        <div><small>stack</small><span>Python · PyTorch · FastAPI</span></div>
+        <div><small>now</small><span>Intern, Janyu Tech</span></div>
+        <div><small>study</small><span>M.Tech AI, IIIT-NR</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <section class="band" id="about" style="padding-top:clamp(24px,4vw,48px)">
+    <div class="wrap">
+      <div class="sh"><h2><span>~/</span>About me</h2></div>
+      <div class="about">
+        <div class="txt">
+          <p>I'm Devesh. I like AI that leaves the notebook: models that sit next to a PLC and steer a robot arm, agents that reason about safety in real time, and platforms that a factory team actually uses every shift.</p>
+          <p>I'm finishing an M.Tech in Computer Science (AI) at IIIT Naya Raipur while interning at Janyu Tech in Mumbai. Next, I want to build production-ready AI agents for enterprise workflows.</p>
+        </div>
+        <div class="stats">
+          <div><b>92%</b><span>mould detection accuracy, up from 78%</span></div>
+          <div><b>&lt; 80 ms</b><span>from inference to robot PLC</span></div>
+          <div><b>25+</b><span>machines tracked in MyFactory OS</span></div>
+          <div><b>2×</b><span>GATE CS qualifier, 2025 &amp; 2026</span></div>
+        </div>
+      </div>
+      <div class="princ">
+        <div><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#38bdf8" stroke-width="2"><rect x="5" y="9" width="24" height="16" rx="3"/><path d="M11 29h12M17 25v4M10 17l4-4 4 4 5-5"/></svg><h3>Ship to the floor</h3><p>Models judged by whether the robot skims the right mould, not by a notebook score.</p></div>
+        <div><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#a3e635" stroke-width="2"><path d="M6 28V6M6 28h22M11 22l5-6 4 3 7-9"/></svg><h3>Measure the impact</h3><p>Accuracy, latency and hours saved per shift, tracked before and after.</p></div>
+        <div><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#f472b6" stroke-width="2"><circle cx="17" cy="17" r="5"/><circle cx="7" cy="8" r="3"/><circle cx="27" cy="8" r="3"/><circle cx="7" cy="26" r="3"/><circle cx="27" cy="26" r="3"/><path d="m9.5 10 4 4M24.5 10l-4 4M9.5 24l4-4M24.5 24l-4-4"/></svg><h3>Agents that run anywhere</h3><p>Local models with fallbacks, so systems keep working without an external API.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="pipeline" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><h2><span>~/</span>Build pipeline</h2><p>My tools, arranged by how an idea becomes a running system.</p></div>
+      <div class="flow" aria-hidden="true"></div>
+      <div class="pipe" id="pipe" style="border-top-left-radius:0;border-top-right-radius:0"></div>
+      <div class="range">
+        <div><small>current operating range</small><h3>Turning AI models into systems people rely on</h3></div>
+        <p>Languages: Python, Java, SQL, TypeScript, HTML/CSS. Most at home where computer vision, LLM agents and backend engineering meet real hardware and real users.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="cases" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><h2><span>~/</span>Case files</h2><p>Each case shows the problem, what I built, and the measured impact.</p></div>
+      <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+      <div class="cases" id="caselist"></div>
+    </div>
+  </section>
+
+  <section class="band" id="log" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><h2><span>~/</span>Build log</h2><p>Work, projects and study, newest first.</p></div>
+      <div class="log">
+        <div class="tl"><ol id="tl"></ol></div>
+        <div class="side">
+          <div class="edu">
+            <h3><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#38bdf8" stroke-width="1.8"><path d="M1 7l9-4 9 4-9 4zM5 9v5c3 2 7 2 10 0V9"/></svg>Education</h3>
+            <div><small>Aug 2025 – 2027 (expected)</small><b>IIIT Naya Raipur</b><span>M.Tech, Computer Science (Artificial Intelligence)<em>CGPA 7.68</em></span></div>
+            <div><small>Jul 2020 – Jun 2024</small><b>Shri Shankaracharya Technical College</b><span>B.Tech, Computer Science &amp; Engineering<em>CGPA 8.1</em></span></div>
+          </div>
+          <div class="cert">
+            <h3><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#a3e635" stroke-width="1.8"><circle cx="10" cy="8" r="5"/><path d="m7 12-2 7 5-2 5 2-2-7"/></svg>Certifications &amp; achievements</h3>
+            <ul>
+              <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#38bdf8" stroke-width="2"><path d="m3 8 3.5 3.5L13 5"/></svg><span><b>OCI 2025 AI Foundations Associate</b>Oracle Cloud Infrastructure, Oracle Learning</span></li>
+              <li><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#38bdf8" stroke-width="2"><path d="m3 8 3.5 3.5L13 5"/></svg><span><b>Two-time GATE qualifier</b>Computer Science, 2025 and 2026</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact" style="padding-top:0">
+    <div class="wrap">
+      <div class="sh"><h2><span>~/</span>Let's build something</h2><p>Looking for AI/ML, generative AI or software engineering roles. If you have a role or a hard problem, I'd like to hear about it.</p></div>
+      <div class="cl">
+        <a href="mailto:deveshshukladurg@gmail.com"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><b>Email</b><small>deveshshukladurg@gmail.com</small></a>
+        <a href="https://www.linkedin.com/in/deveshshukla36" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="#38bdf8"><path d="M20.4 2H3.6A1.6 1.6 0 0 0 2 3.6v16.8A1.6 1.6 0 0 0 3.6 22h16.8a1.6 1.6 0 0 0 1.6-1.6V3.6A1.6 1.6 0 0 0 20.4 2zM8 19H5V9.5h3zM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.8v1.3a3.1 3.1 0 0 1 2.8-1.5c3 0 3.6 2 3.6 4.6z"/></svg><b>LinkedIn</b><small>in/deveshshukla36</small></a>
+        <a href="https://github.com/Deveshshukla36" target="_blank" rel="noopener"><svg width="26" height="26" viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.3 4.8 18.3 5 18.3 5c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg><b>GitHub</b><small>Deveshshukla36</small></a>
+      </div>
+      <button class="btn copy" id="copy" type="button">Copy email address</button>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Devesh Shukla</span><span>devesh@lab:~$ press ctrl+k to jump anywhere</span></div></footer>
+
+<div id="pal" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="box"><input id="cmdq" type="text" placeholder="cd to a section or case…" autocomplete="off" aria-label="Search"><ul id="cmdl"></ul></div>
+</div>
+
+<script>
+{
+/* ---------- case visuals (inline SVG) ---------- */
+const V = {
+vision: `<svg viewBox="0 0 520 300" role="img" aria-label="Two cameras watch aluminium moulds on a conveyor; each mould gets a rotated detection box and angle, and a robot arm skims the third one, with results sent to the PLC in under 80 ms">
+  <defs>
+   <linearGradient id="belt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3340"/><stop offset="1" stop-color="#161c25"/></linearGradient>
+   <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b96a3"/><stop offset="1" stop-color="#4b5562"/></linearGradient>
+   <radialGradient id="melt" cx=".4" cy=".35"><stop offset="0" stop-color="#f1f5f9"/><stop offset=".6" stop-color="#c3ccd6"/><stop offset="1" stop-color="#8d99a6"/></radialGradient>
+   <linearGradient id="arm" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8edf2"/><stop offset="1" stop-color="#9aa6b2"/></linearGradient>
+  </defs>
+  <rect width="520" height="300" fill="#0a1422"/>
+  <path d="M80 52 20 178h120zM240 52 180 178h120z" fill="#38bdf8" opacity=".07"/>
+  <path d="M80 52 20 178M80 52 140 178M240 52 180 178M240 52 300 178" stroke="#38bdf8" stroke-dasharray="4 5" opacity=".45"/>
+  ${[80,240].map(x=>`<g><rect x="${x-20}" y="22" width="40" height="26" rx="5" fill="#16253a" stroke="#38bdf8"/><circle cx="${x}" cy="48" r="7" fill="#0a1422" stroke="#7dd3fc" stroke-width="2"/><circle cx="${x}" cy="48" r="2.5" fill="#38bdf8"/></g>`).join('')}
+  <text x="160" y="40" text-anchor="middle" fill="#a1aec0" font-family="Inter, sans-serif" font-size="13">dual cameras</text>
+  <rect x="0" y="178" width="520" height="96" fill="url(#belt)"/>
+  ${Array.from({length:21},(_,i)=>`<path d="M${i*26} 178v96" stroke="#0d1218" stroke-width="2"/>`).join('')}
+  <rect x="0" y="274" width="520" height="8" fill="#0d1218"/>
+  ${[[85,226,-9,'0.97'],[245,226,5,'0.95'],[410,226,16,'0.93']].map(([x,y,a,c],i)=>`<g transform="rotate(${a} ${x} ${y})">
+    <rect x="${x-58}" y="${y-34}" width="116" height="68" rx="10" fill="url(#steel)"/><rect x="${x-58}" y="${y+26}" width="116" height="8" rx="4" fill="#323a45"/>
+    <ellipse cx="${x}" cy="${y-2}" rx="42" ry="22" fill="url(#melt)"/>
+    ${i<2?`<path d="M${x-20} ${y-8}q8 -5 16 0t14 2M${x-6} ${y+6}q7 -4 15 1" stroke="#6b7684" stroke-width="3" fill="none" stroke-linecap="round"/>`:''}
+    <rect x="${x-64}" y="${y-40}" width="128" height="80" fill="none" stroke="${i==2?'#4ade80':'#38bdf8'}" stroke-width="2.5"/>
+    <rect x="${x-64}" y="${y-60}" width="96" height="20" fill="${i==2?'#4ade80':'#38bdf8'}"/>
+    <text x="${x-58}" y="${y-45}" fill="#04121d" font-family="JetBrains Mono, monospace" font-size="12" font-weight="500">mould ${c} ${a}°</text></g>`).join('')}
+  <circle cx="512" cy="26" r="22" fill="#2a3340"/>
+  <path d="M506 30 446 84" stroke="url(#arm)" stroke-width="20" stroke-linecap="round"/>
+  <path d="M446 84 428 150" stroke="url(#arm)" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="446" cy="84" r="11" fill="#4b5562" stroke="#e8edf2" stroke-width="2"/><circle cx="428" cy="150" r="7" fill="#4b5562"/>
+  <path d="M428 150v18M404 170h46" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
+  <rect x="300" y="18" width="116" height="34" rx="9" fill="rgba(74,222,128,.12)" stroke="#4ade80"/>
+  <text x="358" y="40" text-anchor="middle" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="13">PLC · &lt; 80 ms</text>
+</svg>`,
+agents: `<svg viewBox="0 0 520 300" role="img" aria-label="Five agents around a shared orchestrator: planner, tool executor, reasoner, evaluator and memory">
+  <rect width="520" height="300" fill="#0a1422"/>
+  <defs><radialGradient id="core"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0ea5e9"/></radialGradient></defs>
+  <g stroke="#38bdf8" stroke-width="1.6" opacity=".55" fill="none">
+   <path d="M260 150 260 54"/><path d="M260 150 410 110"/><path d="M260 150 370 250"/><path d="M260 150 150 250"/><path d="M260 150 110 110"/></g>
+  <g fill="#38bdf8"><circle class="pulse" r="4"><animateMotion dur="2.4s" repeatCount="indefinite" path="M260 150 260 54"/></circle>
+   <circle r="4"><animateMotion dur="2.8s" repeatCount="indefinite" path="M410 110 260 150"/></circle>
+   <circle r="4"><animateMotion dur="3.1s" repeatCount="indefinite" path="M260 150 370 250"/></circle>
+   <circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite" path="M150 250 260 150"/></circle>
+   <circle r="4"><animateMotion dur="3.4s" repeatCount="indefinite" path="M260 150 110 110"/></circle></g>
+  <circle cx="260" cy="150" r="46" fill="#0f2540" stroke="#38bdf8" stroke-width="2"/><circle cx="260" cy="150" r="20" fill="url(#core)"/>
+  <text x="260" y="214" text-anchor="middle" fill="#a1aec0" font-family="Inter, sans-serif" font-size="13">orchestrator</text>
+  ${[['Planner',260,54],['Tools',410,110],['Evaluator',370,250],['Memory',150,250],['Reasoner',110,110]].map(([t,x,y])=>`<g><rect x="${x-52}" y="${y-19}" width="104" height="38" rx="11" fill="#16253a" stroke="#1f3149"/><circle cx="${x-34}" cy="${y}" r="5" fill="#4ade80"/><text x="${x+6}" y="${y+5}" text-anchor="middle" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="14">${t}</text></g>`).join('')}
+</svg>`,
+route: `<svg viewBox="0 0 520 300" role="img" aria-label="A support ticket is scored across categories; the top category is routed with a priority and SLA, and a low-confidence one goes to human review">
+  <rect width="520" height="300" fill="#0a1422"/>
+  <rect x="20" y="24" width="170" height="112" rx="12" fill="#16253a" stroke="#1f3149"/>
+  <text x="36" y="50" fill="#a1aec0" font-family="JetBrains Mono, monospace" font-size="12">ticket #4812</text>
+  <path d="M36 68h130M36 84h110M36 100h124M36 116h80" stroke="#3b4f6b" stroke-width="6" stroke-linecap="round"/>
+  <path d="M190 80 C230 80 230 80 250 80" stroke="#38bdf8" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#38bdf8"/></marker></defs>
+  ${[['Billing',.86],['Technical',.41],['Account',.22],['Refunds',.18],['Shipping',.09],['Other',.05]].map(([t,v],i)=>`<text x="262" y="${44+i*34}" fill="${i?'#a1aec0':'#f8fafc'}" font-family="Inter, sans-serif" font-size="13">${t}</text><rect x="340" y="${33+i*34}" width="150" height="14" rx="7" fill="#16253a"/><rect x="340" y="${33+i*34}" width="${150*v}" height="14" rx="7" fill="${i?'#2b4b6b':'#38bdf8'}"/>`).join('')}
+  <rect x="20" y="160" width="170" height="40" rx="10" fill="rgba(56,189,248,.12)" stroke="#38bdf8"/><text x="105" y="185" text-anchor="middle" fill="#7dd3fc" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="14">→ Billing team · P2</text>
+  <rect x="20" y="212" width="170" height="40" rx="10" fill="#16253a" stroke="#1f3149"/><text x="105" y="237" text-anchor="middle" fill="#a1aec0" font-family="Inter, sans-serif" font-size="13">SLA target 4 h</text>
+  <rect x="262" y="246" width="228" height="34" rx="10" fill="rgba(251,191,36,.1)" stroke="#fbbf24" stroke-dasharray="5 4"/><text x="376" y="268" text-anchor="middle" fill="#fbbf24" font-family="Inter, sans-serif" font-size="13">unsure? → human review</text>
+</svg>`,
+factory: `<svg viewBox="0 0 520 300" role="img" aria-label="Manufacturing execution dashboard: a grid of machine tiles with running, idle and alarm states, and an order moving from production to dispatch to delivery">
+  <rect width="520" height="300" fill="#0a1422"/>
+  <rect x="16" y="16" width="488" height="34" rx="9" fill="#16253a"/>
+  <circle cx="34" cy="33" r="6" fill="#38bdf8"/><text x="48" y="38" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="14">MyFactory OS</text>
+  <text x="490" y="38" text-anchor="end" fill="#a1aec0" font-family="Inter, sans-serif" font-size="13">shift A · live</text>
+  ${Array.from({length:15},(_,i)=>{const c=i%5,r=i/5|0,x=16+c*58,y=62+r*62,s=[0,0,1,0,0,0,2,0,0,1,0,0,0,0,1][i],col=['#4ade80','#fbbf24','#f87171'][s];return `<g><rect x="${x}" y="${y}" width="52" height="54" rx="8" fill="#111c2b" stroke="${s==2?'#f87171':'#1f3149'}"/><circle cx="${x+12}" cy="${y+13}" r="4" fill="${col}"/><text x="${x+26}" y="${y+40}" text-anchor="middle" fill="#a1aec0" font-family="JetBrains Mono, monospace" font-size="12">M${String(i+1).padStart(2,'0')}</text></g>`}).join('')}
+  <rect x="316" y="62" width="188" height="178" rx="10" fill="#111c2b" stroke="#1f3149"/>
+  <text x="332" y="88" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="14">Order 1027</text>
+  ${['Ordered','In production','Dispatched','Delivered'].map((t,i)=>`<g><circle cx="340" cy="${116+i*34}" r="8" fill="${i<3?'#38bdf8':'#111c2b'}" stroke="#38bdf8" stroke-width="2"/>${i<3?`<path d="m336 ${116+i*34} 3 3 5-6" stroke="#04121d" stroke-width="2" fill="none"/>`:''}<text x="358" y="${121+i*34}" fill="${i<3?'#f8fafc':'#6b7c93'}" font-family="Inter, sans-serif" font-size="13">${t}</text></g>`).join('')}
+  <path d="M340 124v18M340 158v18M340 192v18" stroke="#38bdf8" stroke-width="2"/>
+  <rect x="16" y="252" width="488" height="32" rx="8" fill="#16253a"/>
+  <rect x="16" y="252" width="${488*.72}" height="32" rx="8" fill="rgba(56,189,248,.25)"/>
+  <text x="30" y="273" fill="#f8fafc" font-family="Inter, sans-serif" font-size="13">Daily target · 72% complete</text>
+</svg>`,
+cloud: `<svg viewBox="0 0 520 220" role="img" aria-label="VM CPU usage over time with an LSTM forecast that crosses the scaling threshold, triggering a scale-up recommendation before the spike">
+  <rect width="520" height="220" fill="#0a1422"/>
+  ${[50,90,130,170].map(y=>`<path d="M40 ${y}H500" stroke="#16253a"/>`).join('')}
+  <path d="M40 70H500" stroke="#fbbf24" stroke-dasharray="6 5"/><text x="500" y="62" text-anchor="end" fill="#fbbf24" font-family="Inter, sans-serif" font-size="13">scale threshold</text>
+  ${(()=>{const f=i=>150-38*Math.sin(i/7)-18*Math.sin(i/2.3)-i*0.9;let a='',b='';for(let i=0;i<=34;i++)a+=(i?'L':'M')+(40+i*8)+' '+f(i).toFixed(1);for(let i=34;i<=57;i++)b+=(i>34?'L':'M')+(40+i*8)+' '+(f(i)-(i-34)*1.6).toFixed(1);return `<path d="${a} L312 190 L40 190Z" fill="rgba(56,189,248,.12)"/><path d="${a}" stroke="#38bdf8" stroke-width="2.5" fill="none"/><path d="${b}" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="7 5" fill="none"/>`})()}
+  <path d="M312 30V190" stroke="#1f3149"/><text x="306" y="204" text-anchor="end" fill="#a1aec0" font-family="Inter, sans-serif" font-size="13">now</text>
+  <text x="318" y="204" fill="#7dd3fc" font-family="Inter, sans-serif" font-size="13">LSTM forecast →</text>
+  <circle cx="400" cy="70" r="7" fill="#fbbf24"/>
+  <rect x="330" y="20" width="140" height="28" rx="8" fill="rgba(251,191,36,.12)" stroke="#fbbf24"/><text x="400" y="39" text-anchor="middle" fill="#fbbf24" font-family="Inter, sans-serif" font-size="13">scale up ahead</text>
+  <text x="40" y="24" fill="#a1aec0" font-family="Inter, sans-serif" font-size="13">VM CPU utilisation</text>
+</svg>`
+};
+
+/* ---------- case files ---------- */
+const C=[
+ {id:'vision',cat:'industrial',label:'Industrial AI · Janyu Tech',t:'ICM skimming: vision-guided robot skimming',
+  p:'Aluminium moulds had to be found reliably under changing foundry light so a robot arm could skim them.',
+  b:'A YOLO-OBB pipeline on dual Wenglor cameras, wired to an Allen-Bradley PLC driving a Kawasaki arm.',
+  i:'Accuracy 78% → 92%, 35% fewer false detections, under 80 ms to the PLC.',
+  s:'Real-time detection with rotation for every mould, plus a live dashboard for the shift team.',
+  tags:['Python','PyTorch','OpenCV','YOLO-OBB','Allen-Bradley PLC','Kawasaki'],
+  more:['Lighting-robust preprocessing and targeted augmentation saved about 2 hours of manual re-inspection per shift','Detections formatted for an Allen-Bradley CompactLogix PLC that drives Kawasaki robotic-arm skimming','Dashboard shows mould detection, robot status, conveyor speed, PLC connectivity and shift metrics; report prep time down 60%']},
+ {id:'factory',cat:'industrial',label:'Full-stack · Janyu Tech',t:'MyFactory OS',
+  p:'Production data, orders and machine history lived in manual entries and scattered sheets.',
+  b:'A full-stack manufacturing execution system in Next.js, TypeScript, Prisma and PostgreSQL.',
+  i:'40% less manual data entry across 25+ machines; status replies in under 30 min instead of about 4 h.',
+  s:'Digitises factory workflows, from machines on the floor to orders out the door.',
+  tags:['Next.js','TypeScript','Prisma','PostgreSQL'],
+  more:['Order-progress, dispatch-status and delivery-update tracking','Machine traceability tied into ERP-oriented workflows: 30% fewer reconciliation errors, 5 hours less weekly reporting']},
+ {id:'agents',cat:'ai',label:'Agentic AI · Nov 2025',t:'Agentic AI framework for robotics safety',
+  p:'Robot cells need safety reasoning that is fast, explainable and works without a cloud API.',
+  b:'Five agents (Planner, Tool Executor, Reasoner, Evaluator, Memory) on a local Llama 2, with a 3D simulator.',
+  i:'94.2% accuracy over 500+ scenarios at 45 ms; tool execution 200 ms → 28 ms.',
+  s:'A React dashboard shows every agent’s reasoning trace live next to a Three.js simulation.',
+  tags:['Python','asyncio','Llama 2','React','Three.js','Docker'],
+  more:['8 parallel safety analysis tools with asyncio.gather','Local Llama 2 with graceful fallback, so it runs 100% offline','Three.js 3D simulation at 60 fps with robot and human movement, collisions and zone tracking','Dashboard tabs: Simulator, Agent Console, Metrics, Upload, Control','Docker deployment, 85% unit and integration test coverage']},
+ {id:'route',cat:'ai',label:'NLP · Mar 2026',t:'Intent classification & smart ticket routing',
+  p:'Support queries were slow to reach the right team.',
+  b:'Fine-tuned BERT and RoBERTa classifiers served through FastAPI, with a Streamlit console.',
+  i:'94% accuracy on the test set, with A/B testing between model versions.',
+  s:'Each ticket gets an intent, a team, a priority and an SLA target; unsure cases go to a human.',
+  tags:['BERT','RoBERTa','Hugging Face','FastAPI','Pydantic','Streamlit'],
+  more:['FastAPI serving with Pydantic validation and health-check endpoints','Streamlit dashboard for live inference, monitoring and model A/B tests'],
+  link:'https://github.com/Deveshshukla36/ticket-routing'},
+ {id:'cloud',cat:'ai',label:'Cloud ML · Feb 2026 – present',t:'Cloud resource monitoring & predictive scaling',
+  p:'Virtual machines were over-provisioned because scaling reacted after load arrived.',
+  b:'Telemetry pipelines from AWS CloudWatch feeding LSTM forecasts and Streamlit dashboards.',
+  i:'27% less over-provisioning through proactive scaling recommendations.',
+  s:'Tracks VM performance, workload behaviour and infrastructure health in one place.',
+  tags:['Python','LSTM','AWS CloudWatch','Streamlit'],
+  more:['Automated telemetry processing workflows in Python','Forecasts drive scale-up and scale-down recommendations before load changes']},
+ {id:'voice',cat:'exp',label:'Earlier project · Deep learning',t:'Multilingual speaker verification',
+  s:'Verifies whether two recordings come from the same speaker, using audio features across 10 Indian languages, with a CNN embedding model.',
+  tags:['CNN','Deep learning','Audio processing']},
+ {id:'learn',cat:'exp',label:'Earlier project · Generative AI',t:'Real Class AI',
+  s:'An AI-powered learning platform with personalised coaching and automated feedback on each learner’s work.',
+  tags:['Generative AI','LLMs','Full-stack']}
+];
+const esc=s=>String(s);
+const arrow='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M6 4h6v6"/></svg>';
+const tagH=a=>`<div class="tags">${a.map(x=>`<span class="tag">${x}</span>`).join('')}</div>`;
+let n=0;
+document.getElementById('caselist').innerHTML=C.map(c=>{
+  if(!c.p) return `<article class="case mini" data-cat="${c.cat}" id="c-${c.id}"><div class="body"><div class="top"><div><div class="cat">${c.label}</div><h3>${c.t}</h3></div></div><p class="sum">${c.s}</p>${tagH(c.tags)}</div></article>`;
+  n++;
+  return `<article class="case" data-cat="${c.cat}" id="c-${c.id}">
+   <div class="vis"><span class="no">case ${String(n).padStart(2,'0')}</span>${V[c.id]}</div>
+   <div class="body">
+    <div class="top"><div><div class="cat">${c.label}</div><h3>${c.t}</h3></div>${c.link?`<a class="gh" href="${c.link}" target="_blank" rel="noopener">Repository ${arrow}</a>`:''}</div>
+    <div class="pba"><div><small>problem</small><p>${c.p}</p></div><div><small>built</small><p>${c.b}</p></div><div class="imp"><small>impact</small><p>${c.i}</p></div></div>
+    <p class="sum">${c.s}</p>${tagH(c.tags)}
+    <details><summary>$ cat details.md</summary><ul>${c.more.map(m=>`<li>${m}</li>`).join('')}</ul></details>
+   </div></article>`}).join('');
+
+const F=[['all','All cases'],['ai','AI systems'],['industrial','Industrial'],['exp','Earlier work']];
+const fw=document.getElementById('filters');
+fw.innerHTML=F.map(([k,l],i)=>`<button type="button" data-f="${k}" aria-pressed="${i===0}">${l}</button>`).join('');
+fw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  fw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  document.querySelectorAll('.case').forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.cat===b.dataset.f))});
+
+/* ---------- pipeline ---------- */
+document.getElementById('pipe').innerHTML=[
+ ['Perceive','Turn cameras and signals into data a model can use.',['OpenCV','YOLO-OBB','CNNs','Wenglor cameras','Pandas','NumPy']],
+ ['Model','Train, fine-tune and tune the models.',['PyTorch','TensorFlow','scikit-learn','Transformers','Hugging Face','LSTMs','Hyperparameter tuning']],
+ ['Reason','Give models memory, tools and context.',['Agentic AI','LLM integration','RAG','Embeddings','Llama 2','NLP']],
+ ['Serve','Wrap it in APIs and interfaces people use.',['FastAPI','Django','Pydantic','REST APIs','Streamlit','Next.js','React','Prisma']],
+ ['Run','Ship, connect to hardware and keep it healthy.',['Docker','GitHub Actions','AWS CloudWatch','OCI','PostgreSQL','MySQL','Allen-Bradley PLC','Kawasaki robots']]
+].map(([t,d,l],i)=>`<div class="stage"><div class="n"><i>${i+1}</i>stage</div><h3>${t}</h3><p>${d}</p>${tagH(l)}</div>`).join('');
+
+/* ---------- build log ---------- */
+document.getElementById('tl').innerHTML=[
+ {now:1,d:'Aug 2026 – present',t:'Intern, Janyu Tech · Mumbai',x:'Industrial AI & automation (ICM skimming) and MyFactory OS.',l:['Mould detection accuracy <b>78% → 92%</b> with YOLO-OBB','<b>35%</b> fewer false detections, about 2 h less re-inspection per shift','Inference-to-PLC latency under <b>80 ms</b> for robotic skimming','Shift dashboard cut report prep time by <b>60%</b>','MES cut manual production-data entry by <b>40%</b> across 25+ machines','Customer status replies from about 4 h to <b>under 30 min</b>; <b>30%</b> fewer reconciliation errors']},
+ {d:'Mar 2026',t:'Intent classification & ticket routing',x:'Fine-tuned BERT and RoBERTa to 94% test accuracy.'},
+ {d:'Feb 2026 – present',t:'Cloud monitoring & predictive scaling',x:'LSTM forecasting cut over-provisioning by 27%.'},
+ {d:'Nov 2025',t:'Agentic AI framework for robotics safety',x:'5-agent system, 94.2% accuracy at 45 ms, fully local.'},
+ {d:'Aug 2025',t:'Started M.Tech at IIIT Naya Raipur',x:'Computer Science, Artificial Intelligence.'},
+ {d:'Jun 2024',t:'Graduated B.Tech, Shri Shankaracharya Technical College',x:'Computer Science & Engineering, CGPA 8.1.'}
+].map(e=>`<li class="${e.now?'now':''}"><time>${e.d}</time><h3>${e.t}</h3><p>${e.x}</p>${e.l?`<ul>${e.l.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</li>`).join('');
+
+/* ---------- copy email ---------- */
+const cp=document.getElementById('copy');
+cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('deveshshukladurg@gmail.com');cp.textContent='Copied ✓'}catch(e){cp.textContent='deveshshukladurg@gmail.com'}setTimeout(()=>cp.textContent='Copy email address',2400)});
+
+/* ---------- active nav ---------- */
+const links=[...document.querySelectorAll('#nav a')];
+const navIO=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+['home','about','pipeline','cases','log','contact'].forEach(id=>navIO.observe(document.getElementById(id)));
+
+/* ---------- command palette ---------- */
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const items=[['~/home','#home','section'],['~/about','#about','section'],['~/build-pipeline','#pipeline','skills'],['~/case-files','#cases','projects'],['~/build-log','#log','experience'],['~/contact','#contact','section'],
+ ...C.map(c=>[c.t,'#c-'+c.id,'case']),['GitHub','https://github.com/Deveshshukla36','link'],['LinkedIn','https://www.linkedin.com/in/deveshshukla36','link']];
+const pal=document.getElementById('pal'),q=document.getElementById('cmdq'),ul=document.getElementById('cmdl');
+let list=[],sel=0;
+function draw(){const s=q.value.toLowerCase().trim();list=items.filter(i=>i[0].toLowerCase().includes(s));sel=Math.min(sel,Math.max(list.length-1,0));
+  ul.innerHTML=list.length?list.map((i,k)=>`<li data-k="${k}" class="${k===sel?'sel':''}">${i[0]}<small>${i[2]}</small></li>`).join(''):'<li>No matches</li>'}
+function open(){pal.classList.add('on');q.value='';sel=0;draw();q.focus()}
+function close(){pal.classList.remove('on')}
+function go(i){if(!i)return;close();if(i[1].startsWith('#')){const el=document.querySelector(i[1]);if(el&&el.hidden){fw.querySelector('[data-f=all]').click()}el?.scrollIntoView({behavior:still?'auto':'smooth'})}else{const a=document.createElement('a');a.href=i[1];a.target='_blank';a.rel='noopener';a.click()}}
+document.getElementById('kbtn').addEventListener('click',open);
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();pal.classList.contains('on')?close():open()}else if(e.key==='Escape')close()});
+q.addEventListener('input',()=>{sel=0;draw()});
+q.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){sel=Math.min(sel+1,list.length-1);draw();e.preventDefault()}else if(e.key==='ArrowUp'){sel=Math.max(sel-1,0);draw();e.preventDefault()}else if(e.key==='Enter')go(list[sel])});
+ul.addEventListener('click',e=>{const li=e.target.closest('li[data-k]');if(li)go(list[+li.dataset.k])});
+pal.addEventListener('click',e=>{if(e.target===pal)close()});
+}
+</script>
+</body>
+</html>
