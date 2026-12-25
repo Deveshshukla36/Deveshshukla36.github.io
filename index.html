@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Devesh Shukla portfolio</title>
-<meta name="claude:search" content="A personal portfolio website for an AI and software engineer, styled like a dark terminal workstation. It opens with a code-window introduction and a profile scan card with a photo, then shows skills as a build pipeline and projects as numbered case files with problem, build and impact, filterable by type. Includes experience timeline, education, certifications and contact links, plus a Ctrl+K command palette.">
+<meta name="claude:search" content="A personal portfolio website for an AI/ML and software engineer, styled like a dark terminal workstation. It opens with a code-window introduction and a photo profile card, then shows skills as a build pipeline and projects as numbered case files with problem, build, impact, live demo and code links, filterable by AI/ML, agentic AI or software engineering. Work experience, personal projects and academic projects are listed separately, with education, certifications, contact links and a Ctrl+K command palette.">
+<meta name="description" content="Devesh Shukla, AI/ML and software engineer. RAG, multi-agent systems, deep learning and the full-stack software around them.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -104,9 +105,14 @@ linear-gradient(var(--acc),var(--acc)) 0 100%/18px 2px,linear-gradient(var(--acc
 .stats div{border:1px solid var(--line);background:var(--s1);border-radius:14px;padding:20px}
 .stats b{display:block;font:700 clamp(28px,3vw,38px)/1.05 var(--h);color:var(--acc)}
 .stats span{color:var(--mute);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip.open{color:var(--lime);border-color:rgba(163,230,53,.35);background:rgba(163,230,53,.08)}
+.chip.open i{width:8px;height:8px;border-radius:50%;background:var(--lime);flex:none}
 .princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:16px;margin-top:clamp(32px,4vw,48px);background:var(--s1);overflow:hidden}
 .princ div{padding:24px;text-align:center}
 .princ div+div{border-left:1px solid var(--line)}
+.princ div:nth-child(3n+1){border-left:0}
+.princ div:nth-child(n+4){border-top:1px solid var(--line)}
 .princ h3{font-size:19px;margin:12px 0 8px}
 .princ p{color:var(--mute);font-size:15px}
 .princ svg{margin:0 auto;display:block}
@@ -141,14 +147,18 @@ linear-gradient(var(--acc),var(--acc)) 0 100%/18px 2px,linear-gradient(var(--acc
 .case:hover{border-color:rgba(56,189,248,.5)}
 .case[hidden]{display:none}
 .case .vis{position:relative;background:#0a1422;border-right:1px solid var(--line);display:flex;align-items:center;padding:52px 18px 18px}
-.case .vis svg{display:block;width:100%;height:auto;border-radius:10px}
 .case .vis .no{position:absolute;top:16px;left:16px;font:500 13px var(--m);color:var(--acc2);border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.08);padding:5px 10px;border-radius:7px}
+.case .vis svg{display:block;width:100%;height:auto;border-radius:10px}
 .case .body{padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:16px}
 .case .top{display:flex;justify-content:space-between;gap:12px;align-items:start}
 .case .cat{font:500 13px var(--m);color:var(--acc)}
 .case h3{font-size:clamp(22px,2.4vw,28px);margin-top:6px}
 .case .gh{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border-radius:9px;background:var(--ink);color:#03121c;font:600 14px var(--h);text-decoration:none}
 .case .gh:hover{background:var(--acc2)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.case .gh.alt{background:var(--s2);color:var(--ink);border:1px solid var(--line)}
+.case .gh.alt:hover{border-color:var(--acc)}
+@media(max-width:600px){.case .top{flex-direction:column}.acts{justify-content:flex-start}}
 .pba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .pba div{padding:14px 16px;background:var(--s2)}
 .pba div+div{border-left:1px solid var(--line)}
@@ -167,6 +177,9 @@ linear-gradient(var(--acc),var(--acc)) 0 100%/18px 2px,linear-gradient(var(--acc
 
 /* log */
 .log{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px}
+.tls{display:grid;gap:18px;align-content:start}
+.tls .tl>h3{letter-spacing:-.01em;font-size:22px;margin:0 0 20px;display:flex;align-items:center;gap:10px}
+.tl li a{color:var(--acc2)}
 .tl{border:1px solid var(--line);border-radius:18px;background:var(--s1);padding:clamp(20px,3vw,30px)}
 .tl ol{list-style:none;margin:0;padding:0;position:relative}
 .tl ol::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--acc),var(--line))}
@@ -236,16 +249,17 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 <main>
   <section class="wrap hero" id="home">
     <div>
-      <span class="chip"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 4 4 4-4 4M9 12h4"/></svg>Devesh's AI engineering lab</span>
+      <div class="chips"><span class="chip"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 4 4 4-4 4M9 12h4"/></svg>Devesh's AI engineering lab</span>
+      <span class="chip open"><i></i>Open to AI/ML and software engineering roles</span></div>
       <div class="term">
         <div class="bar"><i></i><i></i><i></i><span>identity.session</span></div>
         <div class="tb">
           <div class="cmd">devesh@lab<b>:~$</b> <span class="typed">whoami</span><span class="cur"></span></div>
-          <h1>Devesh Shukla builds AI that works on the <em>factory floor</em>.</h1>
-          <p class="lead">M.Tech Computer Science (AI) student at IIIT Naya Raipur and intern at Janyu Tech. I build AI applications in Python: computer vision that guides robots, multi-agent systems, fine-tuned transformers, and the APIs and dashboards around them.</p>
+          <h1>Devesh Shukla builds <em>AI agents, ML systems</em> and the software around them.</h1>
+          <p class="lead">AI/ML and software engineer, currently an intern at Janyu Tech and an M.Tech Computer Science (AI) student at IIIT Naya Raipur. I work across the stack: RAG and multi-agent systems, deep learning models, FastAPI backends and Next.js apps.</p>
           <div class="pills">
-            <div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#38bdf8" stroke-width="1.6"><rect x="3" y="3" width="10" height="10" rx="2"/><path d="M6 1v2M10 1v2M6 13v2M10 13v2M1 6h2M1 10h2M13 6h2M13 10h2"/></svg>AI systems</div>
-            <div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a3e635" stroke-width="1.6"><path d="M1 8s2.5-5 7-5 7 5 7 5-2.5 5-7 5-7-5-7-5z"/><circle cx="8" cy="8" r="2"/></svg>Industrial vision</div>
+            <div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#38bdf8" stroke-width="1.6"><rect x="3" y="3" width="10" height="10" rx="2"/><path d="M6 1v2M10 1v2M6 13v2M10 13v2M1 6h2M1 10h2M13 6h2M13 10h2"/></svg>AI/ML &amp; agents</div>
+            <div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#a3e635" stroke-width="1.6"><path d="m5 4-4 4 4 4M11 4l4 4-4 4"/></svg>Software engineering</div>
             <div><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#f472b6" stroke-width="1.6"><path d="M8 15s5-4.5 5-8.5a5 5 0 0 0-10 0C3 10.5 8 15 8 15z"/><circle cx="8" cy="6.5" r="1.8"/></svg>Mumbai, India</div>
           </div>
         </div>
@@ -265,8 +279,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
         <div class="id"><b>Devesh Shukla</b><span>AI/ML &amp; software engineer</span></div>
       </div>
       <div class="read">
-        <div><small>focus</small><span>AI agents &amp; vision</span></div>
-        <div><small>stack</small><span>Python · PyTorch · FastAPI</span></div>
+        <div><small>focus</small><span>AI/ML, agents, software</span></div>
+        <div><small>stack</small><span>Python · PyTorch · FastAPI · Next.js</span></div>
         <div><small>now</small><span>Intern, Janyu Tech</span></div>
         <div><small>study</small><span>M.Tech AI, IIIT-NR</span></div>
       </div>
@@ -278,20 +292,23 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
       <div class="sh"><h2><span>~/</span>About me</h2></div>
       <div class="about">
         <div class="txt">
-          <p>I'm Devesh. I like AI that leaves the notebook: models that sit next to a PLC and steer a robot arm, agents that reason about safety in real time, and platforms that a factory team actually uses every shift.</p>
-          <p>I'm finishing an M.Tech in Computer Science (AI) at IIIT Naya Raipur while interning at Janyu Tech in Mumbai. Next, I want to build production-ready AI agents for enterprise workflows.</p>
+          <p>I'm Devesh. I like taking AI past the notebook: search that cites its sources, agents that show their reasoning, and models served behind APIs that people can actually use.</p>
+          <p>I'm equally at home on the software side. At Janyu Tech I train computer vision models and build a full-stack operations platform, alongside my M.Tech in Computer Science (AI). I'm looking for AI/ML and software engineering roles.</p>
         </div>
         <div class="stats">
-          <div><b>92%</b><span>mould detection accuracy, up from 78%</span></div>
-          <div><b>&lt; 80 ms</b><span>from inference to robot PLC</span></div>
-          <div><b>25+</b><span>machines tracked in MyFactory OS</span></div>
+          <div><b>5</b><span>live demos you can open right now</span></div>
+          <div><b>92%</b><span>detection accuracy at work, up from 78%</span></div>
+          <div><b>40%</b><span>less manual data entry with a platform I built</span></div>
           <div><b>2×</b><span>GATE CS qualifier, 2025 &amp; 2026</span></div>
         </div>
       </div>
       <div class="princ">
-        <div><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#38bdf8" stroke-width="2"><rect x="5" y="9" width="24" height="16" rx="3"/><path d="M11 29h12M17 25v4M10 17l4-4 4 4 5-5"/></svg><h3>Ship to the floor</h3><p>Models judged by whether the robot skims the right mould, not by a notebook score.</p></div>
-        <div><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#a3e635" stroke-width="2"><path d="M6 28V6M6 28h22M11 22l5-6 4 3 7-9"/></svg><h3>Measure the impact</h3><p>Accuracy, latency and hours saved per shift, tracked before and after.</p></div>
+        <div><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#38bdf8" stroke-width="2"><rect x="5" y="9" width="24" height="16" rx="3"/><path d="M11 29h12M17 25v4M10 17l4-4 4 4 5-5"/></svg><h3>Ship to the floor</h3><p>Models judged by how they perform in real use, not by a notebook score.</p></div>
+        <div><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#a3e635" stroke-width="2"><path d="M6 28V6M6 28h22M11 22l5-6 4 3 7-9"/></svg><h3>Measure the impact</h3><p>Accuracy, latency and hours saved, tracked before and after.</p></div>
         <div><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#f472b6" stroke-width="2"><circle cx="17" cy="17" r="5"/><circle cx="7" cy="8" r="3"/><circle cx="27" cy="8" r="3"/><circle cx="7" cy="26" r="3"/><circle cx="27" cy="26" r="3"/><path d="m9.5 10 4 4M24.5 10l-4 4M9.5 24l4-4M24.5 24l-4-4"/></svg><h3>Agents that run anywhere</h3><p>Local models with fallbacks, so systems keep working without an external API.</p></div>
+        <div><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#38bdf8" stroke-width="2"><path d="M17 4 29 10v14l-12 6-12-6V10zM5 10l12 6 12-6M17 16v14"/></svg><h3>Ship it, don't just train it</h3><p>Models go behind an API, into a container and online, with a demo to try.</p></div>
+        <div><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#a3e635" stroke-width="2"><circle cx="17" cy="17" r="12"/><path d="m11 17 4 4 8-8"/></svg><h3>Measure honestly</h3><p>Independent test sets, latency under load, and numbers anyone can reproduce.</p></div>
+        <div><svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="#f472b6" stroke-width="2"><rect x="5" y="5" width="24" height="7" rx="2"/><rect x="5" y="14" width="24" height="7" rx="2"/><rect x="5" y="23" width="24" height="7" rx="2"/></svg><h3>Engineer the whole system</h3><p>Caching, tests and CI around the model, from the database to the interface.</p></div>
       </div>
     </div>
   </section>
@@ -303,14 +320,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
       <div class="pipe" id="pipe" style="border-top-left-radius:0;border-top-right-radius:0"></div>
       <div class="range">
         <div><small>current operating range</small><h3>Turning AI models into systems people rely on</h3></div>
-        <p>Languages: Python, Java, SQL, TypeScript, HTML/CSS. Most at home where computer vision, LLM agents and backend engineering meet real hardware and real users.</p>
+        <p>Languages: Python, Java, SQL, TypeScript, HTML/CSS. Most at home where machine learning, LLM agents and full-stack engineering meet real users.</p>
       </div>
     </div>
   </section>
 
   <section class="band" id="cases" style="padding-top:0">
     <div class="wrap">
-      <div class="sh"><h2><span>~/</span>Case files</h2><p>Each case shows the problem, what I built, and the measured impact.</p></div>
+      <div class="sh"><h2><span>~/</span>Case files</h2><p>Each case shows the problem, what I built, and the measured impact. Filter by the kind of role you're hiring for.</p></div>
       <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
       <div class="cases" id="caselist"></div>
     </div>
@@ -318,9 +335,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;
 
   <section class="band" id="log" style="padding-top:0">
     <div class="wrap">
-      <div class="sh"><h2><span>~/</span>Build log</h2><p>Work, projects and study, newest first.</p></div>
+      <div class="sh"><h2><span>~/</span>Build log</h2><p>Work, personal projects and academic work, kept separate.</p></div>
       <div class="log">
-        <div class="tl"><ol id="tl"></ol></div>
+        <div class="tls" id="tl"></div>
         <div class="side">
           <div class="edu">
             <h3><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#38bdf8" stroke-width="1.8"><path d="M1 7l9-4 9 4-9 4zM5 9v5c3 2 7 2 10 0V9"/></svg>Education</h3>
@@ -395,6 +412,26 @@ vision: `<svg viewBox="0 0 520 300" role="img" aria-label="Two cameras watch alu
   <rect x="300" y="18" width="116" height="34" rx="9" fill="rgba(74,222,128,.12)" stroke="#4ade80"/>
   <text x="358" y="40" text-anchor="middle" fill="#4ade80" font-family="JetBrains Mono, monospace" font-size="13">PLC · &lt; 80 ms</text>
 </svg>`,
+rag: `<svg viewBox="0 0 520 300" role="img" aria-label="A question goes to keyword and vector search, the rankings are fused, and an LLM writes an answer with citations">
+  <rect width="520" height="300" fill="#0a1422"/>
+  <g stroke="#38bdf8" stroke-width="2" fill="none"><path d="M260 58V74H130V92M260 74H390V92M130 134V152H260V168M390 134V152H260M260 208V224"/></g>
+  <rect x="110" y="18" width="300" height="40" rx="10" fill="#16253a" stroke="#1f3149"/><text x="260.0" y="43.0" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="14">How does hybrid search work?</text><rect x="40" y="92" width="180" height="42" rx="10" fill="#16253a" stroke="#1f3149"/><text x="130.0" y="118.0" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="14">BM25 keywords</text><rect x="300" y="92" width="180" height="42" rx="10" fill="#16253a" stroke="#1f3149"/><text x="390.0" y="118.0" text-anchor="middle" fill="#f8fafc" font-family="Inter, sans-serif" font-size="14">Vector embeddings</text>
+  <rect x="160" y="168" width="200" height="40" rx="10" fill="#0f2540" stroke="#38bdf8"/><text x="260.0" y="193.0" text-anchor="middle" fill="#7dd3fc" font-family="Inter, sans-serif" font-size="14">Rank fusion</text>
+  <rect x="40" y="224" width="440" height="58" rx="10" fill="#0f2540" stroke="#4ade80"/>
+  <text x="56" y="248" fill="#f8fafc" font-family="Inter, sans-serif" font-size="14">It combines exact terms with meaning <tspan fill="#4ade80">[1]</tspan>,</text>
+  <text x="56" y="268" fill="#f8fafc" font-family="Inter, sans-serif" font-size="14">so each covers the other’s gaps <tspan fill="#4ade80">[2]</tspan>.</text>
+</svg>`,
+clip: `<svg viewBox="0 0 520 300" role="img" aria-label="Searching for a boat at sunset highlights the matching photos in a grid">
+  <rect width="520" height="300" fill="#0a1422"/>
+  <rect x="28" y="20" width="464" height="44" rx="12" fill="#16253a" stroke="#38bdf8"/><circle cx="52" cy="41" r="7" fill="none" stroke="#7dd3fc" stroke-width="2"/><path d="m57 46 6 6" stroke="#7dd3fc" stroke-width="2"/><text x="74" y="47" fill="#f8fafc" font-family="Inter, sans-serif" font-size="14">sunset over the water</text>
+  <rect x="28" y="84" width="144" height="92" fill="#7dd3fc"/><rect x="28" y="144" width="144" height="32" fill="#0e7490"/><circle cx="58" cy="114" r="11" fill="#fde68a"/><rect x="188" y="84" width="144" height="92" fill="#fb923c"/><rect x="188" y="144" width="144" height="32" fill="#1e3a5f"/><circle cx="264" cy="138" r="16" fill="#fef08a"/><rect x="188" y="84" width="144" height="92" fill="none" stroke="#4ade80" stroke-width="4"/><rect x="188" y="152" width="62" height="24" fill="#4ade80"/><text x="219" y="169" text-anchor="middle" fill="#04121d" font-family="Inter, sans-serif" font-size="14" font-weight="600">match</text><rect x="348" y="84" width="144" height="92" fill="#94a3b8"/><rect x="348" y="144" width="144" height="32" fill="#334155"/><path d="M368 146 403 102 443 146z" fill="#e2e8f0"/><rect x="28" y="192" width="144" height="92" fill="#bae6fd"/><rect x="28" y="252" width="144" height="32" fill="#4d7c0f"/><path d="M132 254V232" stroke="#78350f" stroke-width="6"/><circle cx="132" cy="224" r="15" fill="#65a30d"/><rect x="188" y="192" width="144" height="92" fill="#fda4af"/><rect x="188" y="252" width="144" height="32" fill="#0c4a6e"/><path d="M233 252h44l-8 12h-28zM254 214v36l22-6z" fill="#fff"/><rect x="188" y="192" width="144" height="92" fill="none" stroke="#4ade80" stroke-width="4"/><rect x="188" y="260" width="62" height="24" fill="#4ade80"/><text x="219" y="277" text-anchor="middle" fill="#04121d" font-family="Inter, sans-serif" font-size="14" font-weight="600">match</text><rect x="348" y="192" width="144" height="92" fill="#312e81"/><rect x="348" y="252" width="144" height="32" fill="#0f172a"/><circle cx="454" cy="216" r="10" fill="#f8fafc"/>
+</svg>`,
+anomaly: `<svg viewBox="0 0 520 300" role="img" aria-label="A telemetry signal with a threshold that rises and falls through the day, and two points flagged as anomalies above it">
+  <rect width="520" height="300" fill="#0a1422"/>
+  ${(()=>{const b=x=>205-75*Math.exp(-(((x-270)/105)**2)),nz=i=>14*Math.sin(i*2.1)+9*Math.sin(i*5.3);let a='',t='';const hot={16:62,74:70},pts=[];for(let i=0;i<=92;i++){const x=30+i*5;let y=b(x)+nz(i)*(1+.5*Math.exp(-(((x-270)/105)**2)));if(hot[i]){y=b(x)-hot[i]-22;pts.push([x,y])}a+=(i?'L':'M')+x+' '+y.toFixed(1);t+=(i?'L':'M')+x+' '+(b(x)-48)}return `<path d="${t}" stroke="#fbbf24" stroke-width="2" stroke-dasharray="7 5" fill="none"/><path d="${a}" stroke="#38bdf8" stroke-width="2" fill="none"/>`+pts.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="10" fill="rgba(248,113,113,.25)" stroke="#f87171" stroke-width="2"/>`).join('')})()}
+  <path d="M30 250H490" stroke="#1f3149"/><text x="30" y="274" fill="#a1aec0" font-family="Inter, sans-serif" font-size="14">night</text><text x="270" y="274" text-anchor="middle" fill="#a1aec0" font-family="Inter, sans-serif" font-size="14">afternoon</text><text x="490" y="274" text-anchor="end" fill="#a1aec0" font-family="Inter, sans-serif" font-size="14">night</text>
+  <text x="270" y="42" text-anchor="middle" fill="#fbbf24" font-family="Inter, sans-serif" font-size="14">threshold learned per hour</text><text x="128" y="88" fill="#f87171" font-family="Inter, sans-serif" font-size="14">anomaly</text>
+</svg>`,
 agents: `<svg viewBox="0 0 520 300" role="img" aria-label="Five agents around a shared orchestrator: planner, tool executor, reasoner, evaluator and memory">
   <rect width="520" height="300" fill="#0a1422"/>
   <defs><radialGradient id="core"><stop offset="0" stop-color="#7dd3fc"/><stop offset="1" stop-color="#0ea5e9"/></radialGradient></defs>
@@ -421,7 +458,7 @@ route: `<svg viewBox="0 0 520 300" role="img" aria-label="A support ticket is sc
   <rect x="20" y="212" width="170" height="40" rx="10" fill="#16253a" stroke="#1f3149"/><text x="105" y="237" text-anchor="middle" fill="#a1aec0" font-family="Inter, sans-serif" font-size="13">SLA target 4 h</text>
   <rect x="262" y="246" width="228" height="34" rx="10" fill="rgba(251,191,36,.1)" stroke="#fbbf24" stroke-dasharray="5 4"/><text x="376" y="268" text-anchor="middle" fill="#fbbf24" font-family="Inter, sans-serif" font-size="13">unsure? → human review</text>
 </svg>`,
-factory: `<svg viewBox="0 0 520 300" role="img" aria-label="Manufacturing execution dashboard: a grid of machine tiles with running, idle and alarm states, and an order moving from production to dispatch to delivery">
+factory: `<svg viewBox="0 0 520 300" role="img" aria-label="Operations dashboard: a grid of machine tiles with running, idle and alarm states, and an order moving from production to dispatch to delivery">
   <rect width="520" height="300" fill="#0a1422"/>
   <rect x="16" y="16" width="488" height="34" rx="9" fill="#16253a"/>
   <circle cx="34" cy="33" r="6" fill="#38bdf8"/><text x="48" y="38" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-weight="600" font-size="14">MyFactory OS</text>
@@ -438,7 +475,7 @@ factory: `<svg viewBox="0 0 520 300" role="img" aria-label="Manufacturing execut
 cloud: `<svg viewBox="0 0 520 220" role="img" aria-label="VM CPU usage over time with an LSTM forecast that crosses the scaling threshold, triggering a scale-up recommendation before the spike">
   <rect width="520" height="220" fill="#0a1422"/>
   ${[50,90,130,170].map(y=>`<path d="M40 ${y}H500" stroke="#16253a"/>`).join('')}
-  <path d="M40 70H500" stroke="#fbbf24" stroke-dasharray="6 5"/><text x="500" y="62" text-anchor="end" fill="#fbbf24" font-family="Inter, sans-serif" font-size="13">scale threshold</text>
+  <path d="M40 70H500" stroke="#fbbf24" stroke-dasharray="6 5"/><text x="40" y="62" fill="#fbbf24" font-family="Inter, sans-serif" font-size="13">scale threshold</text>
   ${(()=>{const f=i=>150-38*Math.sin(i/7)-18*Math.sin(i/2.3)-i*0.9;let a='',b='';for(let i=0;i<=34;i++)a+=(i?'L':'M')+(40+i*8)+' '+f(i).toFixed(1);for(let i=34;i<=57;i++)b+=(i>34?'L':'M')+(40+i*8)+' '+(f(i)-(i-34)*1.6).toFixed(1);return `<path d="${a} L312 190 L40 190Z" fill="rgba(56,189,248,.12)"/><path d="${a}" stroke="#38bdf8" stroke-width="2.5" fill="none"/><path d="${b}" stroke="#7dd3fc" stroke-width="2.5" stroke-dasharray="7 5" fill="none"/>`})()}
   <path d="M312 30V190" stroke="#1f3149"/><text x="306" y="204" text-anchor="end" fill="#a1aec0" font-family="Inter, sans-serif" font-size="13">now</text>
   <text x="318" y="204" fill="#7dd3fc" font-family="Inter, sans-serif" font-size="13">LSTM forecast →</text>
@@ -449,91 +486,133 @@ cloud: `<svg viewBox="0 0 520 220" role="img" aria-label="VM CPU usage over time
 };
 
 /* ---------- case files ---------- */
+const G='https://github.com/Deveshshukla36/';
 const C=[
- {id:'vision',cat:'industrial',label:'Industrial AI · Janyu Tech',t:'ICM skimming: vision-guided robot skimming',
+ {id:'rag',cat:'ai agent swe',label:'Personal project · RAG',t:'rag-engine: document Q&A with citations',
+  p:'Keyword search misses meaning, and vector search misses exact terms.',
+  b:'Hybrid retrieval: BM25 and MiniLM embeddings merged by rank fusion, then an LLM answer that cites its passages.',
+  i:'nDCG@10 of 0.698 on SciFact, 8.8% better than vector search alone.',
+  s:'Upload PDFs, Markdown or text and ask questions. Works with or without an LLM key.',
+  tags:['Python','FastAPI','ChromaDB','BM25','Redis','Docker'],
+  more:['Micro-batched query embeddings and a Redis answer cache','137–200 requests per second with 100 concurrent users, measured on a laptop','ONNX embeddings keep the whole service under about 345 MB','91% test coverage'],
+  link:G+'rag-engine',demo:'https://rag-engine-bpk9.onrender.com'},
+ {id:'agents',cat:'agent swe',label:'Academic project · Agentic AI',t:'Multi-agent safety monitoring',
+  p:'An autonomous system has to explain every safety decision, not just make one.',
+  b:'A pipeline of cooperating agents (Memory, Planner, Tool Executor, Reasoner, Evaluator) with 8 tools and a live dashboard.',
+  i:'Agent pipeline runs in about 2–3 ms, streaming decisions 10 times a second.',
+  s:'Every decision comes with a trace of each agent’s inputs, outputs and timing. Runs locally with no external AI API.',
+  tags:['Python','FastAPI','WebSockets','Next.js','TypeScript','Three.js'],
+  more:['The Planner picks which of the 8 tools to run for each situation','Memory recalls similar past scenarios before planning','Live 3D simulator, agent console and metrics views','Adversarial scenario generation and bulk JSON/CSV analysis'],
+  link:G+'agentic-robotics-safety',demo:'https://agentic-robotics-safety.vercel.app'},
+ {id:'route',cat:'ai swe',label:'Personal project · NLP',t:'IntentRoute AI: support ticket routing',
+  p:'Support tickets need to reach the right team quickly, and a wrong guess is costly.',
+  b:'Fine-tuned BERT and RoBERTa, a FastAPI backend and a Next.js dashboard, with human review for unsure cases.',
+  i:'85.5% on an independent 200-ticket test set, up from a 63.5% baseline.',
+  s:'Sorts tickets into 8 categories and sets the team, priority and response-time target.',
+  tags:['RoBERTa','Hugging Face','FastAPI','Next.js','PostgreSQL','GitHub Actions'],
+  more:['Automatic fallback to a local scikit-learn model if the hosted model is unreachable','A/B comparison between model versions','Test set checked in CI for near-duplicates of the training data'],
+  link:G+'ticket-routing',demo:'https://ticket-routing.vercel.app'},
+ {id:'vision',cat:'ai',label:'Work · Computer vision · Janyu Tech',t:'ICM skimming: vision-guided robot skimming',
   p:'Aluminium moulds had to be found reliably under changing foundry light so a robot arm could skim them.',
   b:'A YOLO-OBB pipeline on dual Wenglor cameras, wired to an Allen-Bradley PLC driving a Kawasaki arm.',
   i:'Accuracy 78% → 92%, 35% fewer false detections, under 80 ms to the PLC.',
   s:'Real-time detection with rotation for every mould, plus a live dashboard for the shift team.',
   tags:['Python','PyTorch','OpenCV','YOLO-OBB','Allen-Bradley PLC','Kawasaki'],
   more:['Lighting-robust preprocessing and targeted augmentation saved about 2 hours of manual re-inspection per shift','Detections formatted for an Allen-Bradley CompactLogix PLC that drives Kawasaki robotic-arm skimming','Dashboard shows mould detection, robot status, conveyor speed, PLC connectivity and shift metrics; report prep time down 60%']},
- {id:'factory',cat:'industrial',label:'Full-stack · Janyu Tech',t:'MyFactory OS',
-  p:'Production data, orders and machine history lived in manual entries and scattered sheets.',
-  b:'A full-stack manufacturing execution system in Next.js, TypeScript, Prisma and PostgreSQL.',
-  i:'40% less manual data entry across 25+ machines; status replies in under 30 min instead of about 4 h.',
-  s:'Digitises factory workflows, from machines on the floor to orders out the door.',
+ {id:'factory',cat:'swe',label:'Work · Janyu Tech',t:'MyFactory OS: operations platform',
+  p:'Production data, orders and machine history relied on manual entry.',
+  b:'A full-stack operations platform in Next.js, TypeScript, Prisma and PostgreSQL.',
+  i:'40% less manual data entry; customer status replies in under 30 minutes instead of about 4 hours.',
+  s:'Orders, dispatch, deliveries and machine records in one system, covering 25+ machines.',
   tags:['Next.js','TypeScript','Prisma','PostgreSQL'],
-  more:['Order-progress, dispatch-status and delivery-update tracking','Machine traceability tied into ERP-oriented workflows: 30% fewer reconciliation errors, 5 hours less weekly reporting']},
- {id:'agents',cat:'ai',label:'Agentic AI · Nov 2025',t:'Agentic AI framework for robotics safety',
-  p:'Robot cells need safety reasoning that is fast, explainable and works without a cloud API.',
-  b:'Five agents (Planner, Tool Executor, Reasoner, Evaluator, Memory) on a local Llama 2, with a 3D simulator.',
-  i:'94.2% accuracy over 500+ scenarios at 45 ms; tool execution 200 ms → 28 ms.',
-  s:'A React dashboard shows every agent’s reasoning trace live next to a Three.js simulation.',
-  tags:['Python','asyncio','Llama 2','React','Three.js','Docker'],
-  more:['8 parallel safety analysis tools with asyncio.gather','Local Llama 2 with graceful fallback, so it runs 100% offline','Three.js 3D simulation at 60 fps with robot and human movement, collisions and zone tracking','Dashboard tabs: Simulator, Agent Console, Metrics, Upload, Control','Docker deployment, 85% unit and integration test coverage']},
- {id:'route',cat:'ai',label:'NLP · Mar 2026',t:'Intent classification & smart ticket routing',
-  p:'Support queries were slow to reach the right team.',
-  b:'Fine-tuned BERT and RoBERTa classifiers served through FastAPI, with a Streamlit console.',
-  i:'94% accuracy on the test set, with A/B testing between model versions.',
-  s:'Each ticket gets an intent, a team, a priority and an SLA target; unsure cases go to a human.',
-  tags:['BERT','RoBERTa','Hugging Face','FastAPI','Pydantic','Streamlit'],
-  more:['FastAPI serving with Pydantic validation and health-check endpoints','Streamlit dashboard for live inference, monitoring and model A/B tests'],
-  link:'https://github.com/Deveshshukla36/ticket-routing'},
- {id:'cloud',cat:'ai',label:'Cloud ML · Feb 2026 – present',t:'Cloud resource monitoring & predictive scaling',
-  p:'Virtual machines were over-provisioned because scaling reacted after load arrived.',
-  b:'Telemetry pipelines from AWS CloudWatch feeding LSTM forecasts and Streamlit dashboards.',
+  more:['Order-progress, dispatch-status and delivery-update tracking','Traceability linked to ERP-oriented workflows: 30% fewer reconciliation errors','5 hours less reporting work each week']},
+ {id:'clip',cat:'ai swe',label:'Personal project · Multimodal search',t:'clip-search: find photos by describing them',
+  p:'Photo libraries are hard to search when nothing is tagged.',
+  b:'CLIP embeddings for 12,000 photos in a Faiss index, served through FastAPI with Redis caching.',
+  i:'83.9% recall@5 on the Flickr30k 1k test gallery, about 30 ms per search.',
+  s:'Search by text, or pick a photo to find similar ones.',
+  tags:['CLIP','Faiss','ONNX','FastAPI','Redis','Docker'],
+  more:['4-bit text encoder with no loss in recall','Peak memory cut from 896 MB to 286 MB, so it runs on a free host','Batch endpoint answers 100 queries in about 410 ms'],
+  link:G+'clip-search',demo:'https://clip-search.onrender.com'},
+ {id:'anomaly',cat:'ai swe',label:'Personal project · Streaming ML',t:'anomaly-pipeline: real-time anomaly detection',
+  p:'One fixed alert threshold raises false alarms at busy hours.',
+  b:'An Isolation Forest and an LSTM autoencoder scoring a Kafka stream, with a threshold learned for each hour.',
+  i:'85.7% fewer false positives than a single threshold, at the same 80% recall.',
+  s:'Alerts reach a live dashboard over WebSockets. Evaluated on simulated service telemetry.',
+  tags:['PyTorch','scikit-learn','Kafka','Redis','WebSockets','Docker'],
+  more:['21,000 events per second on one detector replica','Median 28 ms from event to browser in local mode','LSTM served in plain NumPy, so the deployed image needs no PyTorch'],
+  link:G+'anomaly-pipeline',demo:'https://anomaly-pipeline.onrender.com'},
+ {id:'cloud',cat:'ai swe',label:'Personal project · Forecasting',t:'Cloud monitoring & predictive scaling',
+  p:'Scaling after load arrives leads teams to over-provision.',
+  b:'AWS CloudWatch telemetry feeding LSTM forecasts and Streamlit dashboards.',
   i:'27% less over-provisioning through proactive scaling recommendations.',
   s:'Tracks VM performance, workload behaviour and infrastructure health in one place.',
   tags:['Python','LSTM','AWS CloudWatch','Streamlit'],
-  more:['Automated telemetry processing workflows in Python','Forecasts drive scale-up and scale-down recommendations before load changes']},
- {id:'voice',cat:'exp',label:'Earlier project · Deep learning',t:'Multilingual speaker verification',
-  s:'Verifies whether two recordings come from the same speaker, using audio features across 10 Indian languages, with a CNN embedding model.',
+  more:['Automated telemetry processing in Python','Scale-up and scale-down recommendations before load changes']},
+ {id:'dbn',cat:'ai',label:'Academic research · Probabilistic ML',t:'Adaptive physics-informed Bayesian network',
+  s:'Co-authored study at IIIT Naya Raipur on predicting asset reliability under uncertainty. Its 95% prediction intervals covered 95.3% of outcomes, against 59.9% for a static model.',
+  tags:['Python','Bayesian inference','Particle filtering','Monte Carlo'],link:G+'adaptive-physics-informed-dbn'},
+ {id:'voice',cat:'ai',label:'Academic project · Deep learning',t:'Multilingual speaker verification',
+  s:'Checks whether two recordings come from the same speaker, using a CNN on audio features across 10 Indian languages.',
   tags:['CNN','Deep learning','Audio processing']},
- {id:'learn',cat:'exp',label:'Earlier project · Generative AI',t:'Real Class AI',
-  s:'An AI-powered learning platform with personalised coaching and automated feedback on each learner’s work.',
-  tags:['Generative AI','LLMs','Full-stack']}
+ {id:'learn',cat:'ai swe',label:'Team project, team lead · EdTech',t:'RealClass AI',
+  s:'A learning platform that maps what each student has mastered, schedules revision and gives feedback against a rubric. Built by a team of three that I led.',
+  tags:['React','FastAPI','Knowledge graph','Gemini API'],link:G+'realclass-ai'}
 ];
-const esc=s=>String(s);
 const arrow='<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12 12 4M6 4h6v6"/></svg>';
 const tagH=a=>`<div class="tags">${a.map(x=>`<span class="tag">${x}</span>`).join('')}</div>`;
+const btns=c=>c.link?`<div class="acts">${c.demo?`<a class="gh" href="${c.demo}" target="_blank" rel="noopener">Live demo ${arrow}</a>`:''}<a class="gh alt" href="${c.link}" target="_blank" rel="noopener">Code ${arrow}</a></div>`:'';
 let n=0;
 document.getElementById('caselist').innerHTML=C.map(c=>{
-  if(!c.p) return `<article class="case mini" data-cat="${c.cat}" id="c-${c.id}"><div class="body"><div class="top"><div><div class="cat">${c.label}</div><h3>${c.t}</h3></div></div><p class="sum">${c.s}</p>${tagH(c.tags)}</div></article>`;
-  n++;
+  if(!c.p) return `<article class="case mini" data-cat="${c.cat}" id="c-${c.id}"><div class="body"><div class="top"><div><div class="cat">${c.label}</div><h3>${c.t}</h3></div>${btns(c)}</div><p class="sum">${c.s}</p>${tagH(c.tags)}</div></article>`;
   return `<article class="case" data-cat="${c.cat}" id="c-${c.id}">
-   <div class="vis"><span class="no">case ${String(n).padStart(2,'0')}</span>${V[c.id]}</div>
+   <div class="vis"><span class="no">case ${String(++n).padStart(2,'0')}</span>${V[c.id]}</div>
    <div class="body">
-    <div class="top"><div><div class="cat">${c.label}</div><h3>${c.t}</h3></div>${c.link?`<a class="gh" href="${c.link}" target="_blank" rel="noopener">Repository ${arrow}</a>`:''}</div>
+    <div class="top"><div><div class="cat">${c.label}</div><h3>${c.t}</h3></div>${btns(c)}</div>
     <div class="pba"><div><small>problem</small><p>${c.p}</p></div><div><small>built</small><p>${c.b}</p></div><div class="imp"><small>impact</small><p>${c.i}</p></div></div>
     <p class="sum">${c.s}</p>${tagH(c.tags)}
     <details><summary>$ cat details.md</summary><ul>${c.more.map(m=>`<li>${m}</li>`).join('')}</ul></details>
    </div></article>`}).join('');
 
-const F=[['all','All cases'],['ai','AI systems'],['industrial','Industrial'],['exp','Earlier work']];
+const F=[['all','All cases'],['ai','AI/ML'],['agent','Agentic AI & LLMs'],['swe','Software engineering']];
 const fw=document.getElementById('filters');
 fw.innerHTML=F.map(([k,l],i)=>`<button type="button" data-f="${k}" aria-pressed="${i===0}">${l}</button>`).join('');
 fw.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   fw.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));
-  document.querySelectorAll('.case').forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.cat===b.dataset.f))});
+  document.querySelectorAll('.case').forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.cat.split(' ').includes(b.dataset.f)))});
 
 /* ---------- pipeline ---------- */
 document.getElementById('pipe').innerHTML=[
- ['Perceive','Turn cameras and signals into data a model can use.',['OpenCV','YOLO-OBB','CNNs','Wenglor cameras','Pandas','NumPy']],
+ ['Perceive','Turn images, text and signals into data a model can use.',['OpenCV','YOLO-OBB','CNNs','CLIP','Embeddings','Pandas','NumPy']],
  ['Model','Train, fine-tune and tune the models.',['PyTorch','TensorFlow','scikit-learn','Transformers','Hugging Face','LSTMs','Hyperparameter tuning']],
- ['Reason','Give models memory, tools and context.',['Agentic AI','LLM integration','RAG','Embeddings','Llama 2','NLP']],
- ['Serve','Wrap it in APIs and interfaces people use.',['FastAPI','Django','Pydantic','REST APIs','Streamlit','Next.js','React','Prisma']],
- ['Run','Ship, connect to hardware and keep it healthy.',['Docker','GitHub Actions','AWS CloudWatch','OCI','PostgreSQL','MySQL','Allen-Bradley PLC','Kawasaki robots']]
-].map(([t,d,l],i)=>`<div class="stage"><div class="n"><i>${i+1}</i>stage</div><h3>${t}</h3><p>${d}</p>${tagH(l)}</div>`).join('');
+ ['Reason','Give models memory, tools and context.',['Agentic AI','LLM integration','RAG','ChromaDB','Faiss','Llama 2','NLP']],
+ ['Serve','Wrap it in APIs and interfaces people use.',['FastAPI','Django','Pydantic','REST APIs','WebSockets','Next.js','React','TypeScript','Streamlit']],
+ ['Run','Ship it, scale it and keep it healthy.',['Docker','GitHub Actions','Kafka','Redis','PostgreSQL','MySQL','Prisma','AWS CloudWatch','OCI']]
+].map(([t,d,l],i)=>`<div class="stage"><div class="n"><i>${i+1}</i>${['Data & signals','Machine learning','LLMs & agents','Backend & frontend','Cloud & infra'][i]}</div><h3>${t}</h3><p>${d}</p>${tagH(l)}</div>`).join('');
 
 /* ---------- build log ---------- */
-document.getElementById('tl').innerHTML=[
- {now:1,d:'Aug 2026 – present',t:'Intern, Janyu Tech · Mumbai',x:'Industrial AI & automation (ICM skimming) and MyFactory OS.',l:['Mould detection accuracy <b>78% → 92%</b> with YOLO-OBB','<b>35%</b> fewer false detections, about 2 h less re-inspection per shift','Inference-to-PLC latency under <b>80 ms</b> for robotic skimming','Shift dashboard cut report prep time by <b>60%</b>','MES cut manual production-data entry by <b>40%</b> across 25+ machines','Customer status replies from about 4 h to <b>under 30 min</b>; <b>30%</b> fewer reconciliation errors']},
- {d:'Mar 2026',t:'Intent classification & ticket routing',x:'Fine-tuned BERT and RoBERTa to 94% test accuracy.'},
- {d:'Feb 2026 – present',t:'Cloud monitoring & predictive scaling',x:'LSTM forecasting cut over-provisioning by 27%.'},
- {d:'Nov 2025',t:'Agentic AI framework for robotics safety',x:'5-agent system, 94.2% accuracy at 45 ms, fully local.'},
- {d:'Aug 2025',t:'Started M.Tech at IIIT Naya Raipur',x:'Computer Science, Artificial Intelligence.'},
- {d:'Jun 2024',t:'Graduated B.Tech, Shri Shankaracharya Technical College',x:'Computer Science & Engineering, CGPA 8.1.'}
-].map(e=>`<li class="${e.now?'now':''}"><time>${e.d}</time><h3>${e.t}</h3><p>${e.x}</p>${e.l?`<ul>${e.l.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</li>`).join('');
+const LOG=[
+ ['Work experience',[
+  {now:1,d:'Aug 2026 – present',t:'Intern, Janyu Tech · Mumbai',x:'Vision-guided skimming (ICM) and MyFactory OS, across AI/ML and full-stack software.',l:[
+   'Built the <a href="#c-vision">ICM skimming</a> detection model in PyTorch, raising mould accuracy from <b>78% to 92%</b> and cut false detections by <b>35%</b>',
+   'Built the real-time inference pipeline, sending results to the robot controller in under <b>80 ms</b>',
+   'Built <a href="#c-factory">MyFactory OS</a>, a full-stack platform in Next.js, TypeScript and PostgreSQL that cut manual data entry by <b>40%</b>',
+   'Added order and delivery tracking, taking customer status replies from about 4 hours to <b>under 30 minutes</b>',
+   'Built dashboards that cut report preparation time by <b>60%</b>']}]],
+ ['Personal projects',[
+  {d:'RAG',t:'rag-engine',x:'Hybrid document search with cited answers, 8.8% better ranking than vector search alone.',h:'rag'},
+  {d:'Multimodal search',t:'clip-search',x:'Text-to-photo search over 12,000 images, 83.9% recall@5.',h:'clip'},
+  {d:'Streaming ML',t:'anomaly-pipeline',x:'Real-time anomaly detection with 85.7% fewer false positives than a fixed threshold.',h:'anomaly'},
+  {d:'NLP',t:'IntentRoute AI',x:'Ticket routing with fine-tuned RoBERTa, FastAPI and Next.js.',h:'route'},
+  {d:'Forecasting',t:'Cloud monitoring & predictive scaling',x:'LSTM forecasts that cut over-provisioning by 27%.',h:'cloud'},
+  {d:'Team project',t:'RealClass AI',x:'Led a team of three building an adaptive learning platform.',h:'learn'}]],
+ ['Academic projects',[
+  {d:'M.Tech project',t:'Multi-agent safety monitoring',x:'Cooperating agents with tools, memory and a full reasoning trace.',h:'agents'},
+  {d:'Research',t:'Adaptive physics-informed Bayesian network',x:'Co-authored study on predicting reliability with calibrated uncertainty.',h:'dbn'},
+  {d:'Deep learning',t:'Multilingual speaker verification',x:'CNN-based verification across 10 Indian languages.',h:'voice'}]]
+];
+document.getElementById('tl').innerHTML=LOG.map(([g,a])=>`<div class="tl"><h3>${g}</h3><ol>${a.map(e=>`<li class="${e.now?'now':''}"><time>${e.d}</time><h3>${e.h?`<a href="#c-${e.h}">${e.t}</a>`:e.t}</h3><p>${e.x}</p>${e.l?`<ul>${e.l.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}</li>`).join('')}</ol></div>`).join('');
+document.getElementById('tl').addEventListener('click',e=>{if(e.target.closest('a'))fw.querySelector('[data-f=all]').click()});
 
 /* ---------- copy email ---------- */
 const cp=document.getElementById('copy');
